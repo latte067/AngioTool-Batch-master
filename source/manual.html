@@ -1,0 +1,839 @@
+<html>
+
+<head>
+  <style>
+    h2 {
+      margin-top: 20px;
+      text-decoration: underline;
+    }
+
+    h3 {
+      margin-top: 20px;
+      margin-bottom: 4px;
+      font-weight: normal;
+      font-style: italic;
+      font-size: 120%;
+      text-decoration: underline;
+    }
+
+    #transform-colors {
+      margin-left: 60px;
+    }
+  </style>
+</head>
+
+<body>
+  <div style="text-align: right;"><a href="#japanese">日本語版へ (Go to Japanese Version)</a></div>
+  <h1><a name="english"></a>AngioTool 2.0 - Manual</h1>
+
+  <h2>Table of Contents</h2>
+  <ul>
+    <li>About</li>
+    <li>Features</li>
+    <li>Analysis Settings</li>
+    <li>Overlay Settings</li>
+    <li>Credits</li>
+    <li>Citations</li>
+  </ul>
+
+  <section id="about">
+    <h2>About</h2>
+    <p><i>AngioTool 2.0</i> is a software program that analyzes photographic scans of eyes. Its collection of analysis
+      features quantify various properties of the blood vessels in each scan. These properties are both rendered to an
+      overlay image, which can be saved, and as statistics, which can be exported to an Excel spreadsheet.</p>
+    <p>AngioTool was originally published by the Center for Cancer Research in 2011. The original software <i>AngioTool
+        0.6</i> could only process one image at a time, which made it inconvenient for processing large batches of
+      images.</p>
+    <p>This version of AngioTool, <i>AngioTool 2.0</i>, created by Jack Bendtsen and Layal El Wazan, has been rewritten
+      from the ground up. It incorporates a batch processing feature, where the user can select multiple folders with
+      multiple images instead of processing one image at a time. The original software was only optimized for black and
+      white images, however <i>AngioTool 2.0</i> has a <i>'Transform Colors'</i> feature, which lets the user analyze
+      colored images with much greater efficacy. The user can now select between two skeletonizers, to increase the
+      speed of processing and reduce the memory footprint of the program.</p>
+    <p>Furthermore, additional analysis settings were added: <i>'Max Hole Level'</i>, <i>'Min Boxness'</i>, <i>'Min
+        Length &#xF7; Area'</i>, <i>'Fast Skeletonizer'</i>, <i>'Max Skeleton Steps'</i>. These features provide the
+      user with more control over how the image is analyzed, so that the final output is of higher quality while
+      reducing the time it takes for an image to be processed.</p>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <h3>View</h3>
+    <p>Analyze a single image in a new window. Changing the settings updates the preview in real time.</p>
+    <p>To use this feature:</p>
+    <ol>
+      <li>Click the <i>'View'</i> button at the top of the main window.</li>
+      <li>Select an image to open. Once a selection is made, the analysis window will appear showing the resulting
+        image.</li>
+      <li>If desired, you may change the settings in the main window to update the preview.</li>
+      <li>If desired, the image may be moved around the canvas using the <i>'Zoom'</i> and <i>'Move'</i> controls. You
+        can also zoom by scrolling the mouse wheel over the canvas, and pan around by dragging the cursor over the
+        canvas.</li>
+      <li>To save the processed image, click the folder button underneath <i>"Save result image"</i>. The output image
+        will not be affected by any movement or zoom in the canvas.</li>
+      <li>To save the statistics to a spreadsheet, click the Excel button under <i>"Save stats to spreadsheet"</i>.</li>
+    </ol>
+    <p>By default, the <i>"Display Stats"</i> checkbox is checked, which determines whether key statistics are visible
+      in the top-left of the canvas. Regardless of whether <i>"Display Stats"</i> is checked, the stats will not be
+      visible in the output image file.</p>
+
+    <h3>Batch</h3>
+    <p>
+      This feature allows the user to analyze multiple folders containing any amount of images.
+      These folders are recursed fully, meaning that any image that belongs to any folder within or below any selected
+      folder will be included in the batch.
+      The same settings will be applied to every image, and the statistics of every scan will be saved to the provided
+      Excel spreadsheet.
+    </p>
+    <p>To use this feature:</p>
+    <ol>
+      <li>Click the 'Batch' button at the top of the main window.</li>
+      <li>In the new window, click the <i>"Select input folders"</i> button. At least one folder containing images
+        should be selected.</li>
+      <li>Click the <i>"Excel spreadsheet"</i> button. You may select an existing spreadsheet file, into which a new
+        sheet will be added, or a new file.</li>
+      <li>Select the output image mode, out of:</li>
+      <ul>
+        <li>No output: no result images will be created</li>
+        <li>Same folders as inputs: each result image will be saved next to its corresponding input image</li>
+        <li>Save result images to: select an existing or new folder under which all result images will be saved</li>
+      </ul>
+      <li>If <i>"Save result images to"</i> is selected, then click the adjacent folder button to select or create the
+        folder.</li>
+      <li>If desired, you may change the result image format from TIFF by typing into the <i>"Result image format"</i>
+        text box. You may enter any format from the following: TIFF, TIF, PNG, JPG, JPEG, GIF, BMP, PPM</li>
+      <li>If desired, you may override the default job count. This refers to the number of concurrent jobs that may run
+        at the same time. To achieve the highest throughput, the job count should match the number of cores on your
+        computer's CPU. The program will display what this number is. The default job count is set to 3/4 of this
+        number, which allows for other programs your device to run as normal.</li>
+      <ul>
+        <li>To override the job count, check the box next to <i>"Override job count"</i> and enter a new number into the
+          text box.</li>
+      </ul>
+      <li>Click 'Run' to start the batch. While it runs, it's possible to analyze another image in the Analysis window
+        or start another batch.</li>
+    </ol>
+  </section>
+
+  <section id="analysis-settings">
+    <h2>Analysis Settings</h2>
+
+    <p>These are the image analysis controls and toggles that <i>AngioTool 2.0</i> supports.</p>
+    <p>They are found in the main window and apply to both the 'View' feature and the 'Batch' feature.
+      When using the 'Batch' feature, the same settings will be applied to all images.</p>
+
+    <h3>Lacunarity</h3>
+    <p>This feature measures the empty (non-vascular) space in the image. Leave the checkbox checked to enable the
+      feature. Two results are generated:</p>
+    <ul>
+      <li>Total lacunarity (E) which is the set of all spatial measurements, including those where no vessel or particle
+        was detected in the sample</li>
+      <li>Non-zero lacunarity (F) which is the set of non-zero spatial measurements, where samples that do not contain
+        part of a vessel or particle are excluded</li>
+    </ul>
+    <p>The mean and medial lacunarity, as well as the gradient of the linear regression, are reported for both the E and
+      F sets. The higher the number, the more non-vascular space is present in the image.</p>
+
+    <h3>Thickness</h3>
+    <p>This feature measures the average vessel thickness across the whole image, once the image has been transformed
+      [1].
+      As such, it is an output of the analysis, and should not be confused with <i>'Vessel Diameters'</i>,
+      which is an input (that determines which vessel diameters should be targeted, see <i>'Vessel Diameters'</i> for
+      more information).
+      Leave the checkbox checked to enable the feature.
+    </p>
+
+    <h3>Fill Holes</h3>
+    <p>
+      Holes are regions of empty space, such as gaps between vessels and particles.
+      This feature allows the user to fill in holes below a certain size, which is useful for filling in gaps between
+      vessels.
+      Enter an appropriate integer into the px (pixel) box and check the checkbox to enable this feature.
+      This setting is not often necessary, since the <i>'Max Hole Level'</i>, <i>'Min Boxness'</i> and <i>'Min Length
+        &#xF7; Area'</i> settings
+      often perform better at filling in unwanted gaps.
+    </p>
+
+    <h3>Remove Particles</h3>
+    <p>
+      Particles and vessels are the regions of interest in the analyzed image, with particles being smaller isolated
+      regions.
+      By checking the <i>'Remove Particles'</i> checkbox, particles below a given size can be erased.
+      This is useful when targeting smaller vessel diameters, since thinner/smaller shapes of all kinds are more likely
+      to be detected,
+      many of which can be filtered out with this setting.
+      Enter an appropriate integer into the px (pixel) box and check the checkbox to enable this feature.
+    </p>
+
+    <h3>Max Hole Level</h3>
+    <p>
+      <i>'Max Hole Level'</i> is the brightest a hole (gap in the vessel) can be before it is considered a vessel or
+      particle.
+      Sometimes, gaps are detected in the middle of vessels, even though the color of the gap matches its surrounding,
+      ie. the gap is actually part of the vessel. This setting can be used to fill in such gaps.
+    </p>
+    <p>
+      Check the checkbox to enable this feature. The default value is 150%, however this can be altered by entering a
+      number.
+      This number will indicate the percentage compared to the average brightness of the already detected vessels,
+      such that if a hole has a brightness level above eg. 150% of the average vessel, then the hole will be filled in.
+    </p>
+
+    <h3>Min Boxness</h3>
+    <p>This is the lowest <i>"boxness"</i> value that a hole can have before it shall be filled in.</p>
+    <p>Boxness is defined as: <img src="/images/boxness-formula.png" width="400" height="100"
+        alt="pixelCount * min(holeWidth / holeHeight, holeHeight / holeWidth) / (holeWidth * holeHeight)" /></p>
+    <p>The more a hole resembles a square, the closer the boxness value will be to 100% and the further it will be from
+      0%. Very thin objects will have an especially low <i>boxness</i>.</p>
+    <p>Check the checkbox to enable this feature. The default value is 9.375%, however this can be altered by entering
+      any value.
+      This value will indicate the percentage of closeness to being a perfect square as opposed to a line segment.
+      For example, typing 9% means that any hole or gap with a boxness less than 9% will be filled in.
+    </p>
+
+    <h3>Min Length &#xF7; Area</h3>
+    <p>The lowest area divided by length that a hole can have before it is considered as being part of a vessel.
+      This feature is useful for removing holes between vessels.
+      The more a hole resembles a square, the closer the boxness value will be to 100% and the further it will be from
+      0%. Very thin objects will have an especi
+      Length is defined as the distance between the two pixels in the hole that are furthest away from each other.
+      Area is defined as the total number of pixels that are part of the hole.
+    </p>
+    <p>
+      The checkbox will be checked by default, however it can be switched off or on as required.
+      The default ratio is 1:16, which means that any hole with less than 16 times more pixels in area than in length
+      will be filled in.
+    </p>
+
+    <h3>Edge Exclusion</h3>
+    <p>
+      This feature excludes a percentage of the image's outer edge from the analysis.
+      This is useful for removing non-specific detections that often occur at the borders of the image due to artifacts
+      or lighting issues.
+    </p>
+    <p>
+      Check the checkbox to enable this feature. Provide a percentage value (0-50%).
+      For example, entering 10% will ignore the outer 10% margin of the image on all sides.
+      Pixels in this margin will be treated as background.
+    </p>
+
+    <h3>Skeletonizer</h3>
+    <p>
+      The skeletonizer will find the central region of each vessel and create a line indicated vessel.
+      It works by analyzing each shape and trimming its edges until only the central line remains.
+    </p>
+    <p>
+      This feature is not optional, however the type of skeletonizer to be used may be selected from <i>'fast'</i> and
+      <i>'thorough'</i>.
+      The <i>'fast'</i> skeletonizer operates by enumerating the neighbors that have been filled in for each pixel,
+      and keeping or clearing that pixel according to that number and a lookup table [2].
+      The <i>'thorough'</i> skeletonizer is more complicated and computationally intensive,
+      but it produces better quality results, and can operate in 3 dimensions
+      (though <i>AngioTool 2.0</i> does not make use of this capability at the time of writing) [3].
+    </p>
+    <p>
+      The <i>'fast'</i> skeletonizer is roughly 3x faster than the <i>'thorough'</i> skeletonizer, but the skeleton it
+      produces will be of lower quality.
+    </p>
+
+    <h3>Max Skeleton Steps</h3>
+    <p>
+      Skeletonization is the stage in the analysis pipeline that takes the longest to complete,
+      especially when there are large shapes that don't conform to anything resembling a vessel.
+      Hence, the <i>'Max Skeleton Steps'</i> feature provides a way to cap the number of times an image can be iterated
+      upon by the skeletonizer.
+      Each skeletonization iteration thins the edges of a shape by one or two pixels at a time.
+    </p>
+    <p>
+      The checkbox will be checked by default, however it can be switched off or on as required.
+      The default value is 25 steps, which means the skeletonizer will stop trying to find the skeleton after 25
+      iterations
+      even if it could continue searching for the thinnest line. This value can be changed by typing in a new integer in
+      the box.
+    </p>
+
+    <h3>Transform Colors</h3>
+    <p>
+      This feature transforms colored images to have an acceptable grayscale profile so they can be properly analyzed by
+      this software.
+      It is also useful for grayscale images where the vessels are darker than their surroundings,
+      as this software requires them to be lighter than their neighboring gaps.
+    </p>
+    <p>
+      If this setting is enabled by checking its checkbox, the image will be adjusted based on the following settings:
+    </p>
+
+    <div id="transform-colors">
+      <h3>Target Hue and Off Hue</h3>
+      <p>
+        An image's color information is not used by any other analysis stage, thus it must either be transposed or
+        stripped away.
+        This feature does the former, using two color controls: the <i>'target'</i> hue and the <i>'off'</i> hue.
+        Hue is essentially the measure of where a color would land on the color wheel, once corrected for saturation and
+        brightness.
+        The closer the input pixel's hue is to the target hue, the brighter the grayscale output pixel at its position
+        will be.
+      </p>
+      <p>
+        The exact response is also determined by the distance between the <i>'target'</i> hue and the <i>'off'</i> hue.
+        If the input pixel has a hue that is further away from the target hue than the off hue, then the output pixel
+        will be black.
+      </p>
+
+      <h3>Saturation Factor</h3>
+      <p>
+        This setting is combined with <i>'Target Hue and Off Hue'</i> to affect the intensity of each output pixel.
+        Each input pixel's saturation is calculated, and is used a multiplier on the intensity generated by <i>'Target
+          Hue and Off Hue'</i>,
+        to the extent of the <i>'Saturation Factor'</i>.
+      </p>
+      <p>
+        This extent can be altered by entering any percentage value between 0% and 100%.
+        A value of 0% means that saturation will not affect the output at all,
+        and 100% means that input pixels with low saturation of will be converted to a dark color,
+        no matter how close their hue appears to be to that of the target hue. The default value is 100%.
+      </p>
+
+      <h3>Brightness Graph</h3>
+      <p>
+        For a pixel of a given luminance, this graph dictates how the value will be mapped to a new brightness value.
+        The graph is derived from a list of continuous line segments defined by XY coordinates, which are entered into
+        the textbox.
+        The X value represents the luminance value coming in, and the Y value represents the brightness value that the X
+        value will turn into.
+        The X coordinate of the last point is taken as the scaling factor, which is why the default graph has it set to
+        100,
+        as it means each number in the graph can be interpreted as a percentage.
+      </p>
+      <p>
+        The default value is (0,0), (100, 100), which produces a graph where the output will mirror the input.
+      </p>
+
+      <h3>Hue to Brightness</h3>
+      <p>
+        The value from <i>'Target Hue and Off Hue'</i> and <i>'Saturation Factor'</i> and the value taken from the
+        <i>'Brightness Graph'</i>
+        are combined according to the ratio provided by this setting. A ratio of 1:1 means hue and brightness are
+        weighted equally.
+        1:2 means that hue is only given half the import of brightness,
+        and 3:1 means that hue is considered three times more heavily than brightness.
+      </p>
+      <p>
+        One side of the ratio can be zero, for example 0:1 means that the hue value is entirely ignored and only the
+        brightness value is used,
+        and 1:0 means only the hue value is used and the brightness value is ignored.
+        The default value is 1:1.
+      </p>
+    </div>
+
+    <h3>Resize Inputs</h3>
+    <p>
+      <i>'Resize Inputs'</i> allows for images to be scaled up or down.
+      This feature is useful for shrinking images that would otherwise be too large to process in a given amount of time
+      or within a certain set of resource constraints.
+      It is also convenient for normalizing images that are smaller than previously analyzed images,
+      as growing the image can make the results more consistent with prior results without having to adjust the other
+      settings.
+    </p>
+    <p>
+      Check the checkbox to enable this feature. The default value is 100%, which means the image will stay in its
+      original resolution.
+      However, this can be altered by entering a percentage.
+      Anything below 100% will shrink the image and anything above 100% will grow the original image,
+      e.g. Typing 200% will double the width and height.
+    </p>
+
+    <h3>Measurement Scale</h3>
+    <p>
+      This feature scales up or down pixel measurements using a provided scaling factor to make them
+      equivalent to their original size in millimeters (mm).
+      This will affect the output values of <i>'Explant Area'</i>, <i>'Vessels Area'</i>, <i>'Total Vessels Length'</i>,
+      and <i>'Average Vessels Length'</i>.
+    </p>
+    <p>
+      Check the checkbox to enable this feature. The default value is 100%, which means 1 pixel in the image has a
+      length of 1mm.
+      However, this can be altered by entering a percentage,
+      for example if it is known that in a particular image 24 pixels is equivalent to 36mm, then a value of 150% should
+      be entered.
+    </p>
+
+    <h3>Vessel Diameters</h3>
+    <p>
+      Before the vessels in the image can be analyzed, the image itself must be smoothed over such that undesired noise
+      is filtered out.
+      This is done by selecting a smoothing level equivalent to the expected thickness of the average vessel in the
+      image.
+      If there are vessels of different sizes that need also be analyzed, then the diameters of these vessels also can
+      be entered here.
+    </p>
+    <p>
+      At least one value must be provided in the box below <i>'Vessel Diameters list'</i>.
+      The default value is 12 pixels, which means only vessels that are larger than 12 pixels will be detected,
+      and anything smaller will be blurred out. However, this can be altered by entering one or more values of target
+      vessel thicknesses.
+      If more than one value is provided, the values should be separated by spaces or commas.
+      For example, entering 12, 15, 22 will analyze the image three times, each time collecting information at a
+      different smoothing level.
+      The results of these three analysis cycles are then combined as one result, such that for every pixel,
+      the highest value of out of each of the cycles is preserved. This means that if smaller vessels were detected,
+      they will be preserved,
+      however larger vessels will still be smooth and can be easily processed during later analysis stages.
+    </p>
+
+    <h3>Vessel Intensity</h3>
+    <p>
+      The <i>'Vessel Diameters'</i> feature will output a single-channel 8-bit image,
+      where each pixel is represented by a single brightness value between 0-255, in which 0 is completely black and 255
+      is completely white.
+      This feature takes the new image and replaces all pixels within a user-specified brightness range with white,
+      which will in turn become part of a vessel or other shape.
+      Any pixels outside this range will be converted to black, forming holes or gaps between vessels.
+    </p>
+    <p>
+      A minimum intensity and a maximum intensity must be provided. The first textbox under <i>"Vessel Intensity
+        range"</i> controls the minimum intensity, and the second textbox controls the maximum intensity. The default
+      values are 15 for the minimum and 255 for the maximum; however, this can be altered by entering an integer between
+      0-255 into the boxes.
+    </p>
+  </section>
+
+  <section id="overlay-settings">
+    <h2>Overlay Settings</h2>
+
+    <h3>Outline</h3>
+    <p>
+      If enabled, draws a line over the boundaries between vessels/particles and gaps/holes. Defaults to 1px in width
+      with a yellow color.
+    </p>
+
+    <h3>Skeleton</h3>
+    <p>
+      If enabled, draws a line along the middle or <i>skeleton</i> of each vessel. Defaults to 2px in width with a red
+      color.
+    </p>
+
+    <h3>Branches</h3>
+    <p>
+      If enabled, draws circles at positions where two vessels appear to diverge. Defaults to 4px in width with a blue
+      color.
+    </p>
+
+    <h3>Convex Hull</h3>
+    <p>
+      If enabled, draws a series of straight lines around the perimeter of the image's content. Defaults to 1px in width
+      with a light blue color.
+    </p>
+
+    <h3>Keep Original Colors</h3>
+    <p>
+      Draw the overlay over original image, before any color corrections were performed.
+    </p>
+
+    <h3>Isolate Brightest Channel</h3>
+    <p>
+      Draw the overlay over the brightest channel from the original image.
+      This was the only option available in <i>AngioTool 0.6</i>, and is mainly kept for backwards compatibility.
+    </p>
+
+    <h3>Convert to Grayscale</h3>
+    <p>
+      If <i>'Transform Colors'</i> was enabled, draw the overlay over the output from that step,
+      otherwise draw the overlay over the default grayscale representation of the original image.
+    </p>
+  </section>
+
+  <section id="credits">
+    <h2>Credits</h2>
+    <h3><i>AngioTool 2.0</i></h3>
+    <ul>
+      <li>Jack Bendtsen</li>
+      <li>Layal El Wazan</li>
+    </ul>
+    <h3><i>AngioTool 0.6</i></h3>
+    <ul>
+      <li>Enrique Zudaire</li>
+      <li>Laure Gambardella</li>
+      <li>Chris Kurcz</li>
+      <li>Sonja Vermeren</li>
+    </ul>
+  </section>
+
+  <section id="citations">
+    <h2>Citations</h2>
+    <ol>
+      <li>Saito, T. and J.-i. Toriwaki, <i>New algorithms for euclidean distance transformation of an n-dimensional
+          digitized picture with applications</i>. Pattern Recognit., 1994. <b>27</b>: p. 1551-1565.</li>
+      <li>Zhang, T.Y. and C.Y. Suen, <i>A fast parallel algorithm for thinning digital patterns</i>. Commun. ACM, 1984.
+        <b>27</b>(3): p. 236-239.
+      </li>
+      <li>Lee, T.-C., R.L. Kashyap, and C.N. Chu, <i>Building Skeleton Models via 3-D Medial Surface/Axis Thinning
+          Algorithms</i>. CVGIP Graph. Model. Image Process., 1994. <b>56</b>: p. 462-478.</li>
+    </ol>
+  </section>
+</body>
+
+<hr style="margin-top: 50px; margin-bottom: 50px; border: 2px solid #ccc;">
+
+<div style="text-align: right;"><a href="#english">Go to English Version</a></div>
+<h1><a name="japanese"></a>AngioTool 2.0 - マニュアル</h1>
+
+<h2>目次</h2>
+<ul>
+  <li>概要 (About)</li>
+  <li>機能 (Features)</li>
+  <li>分析設定 (Analysis Settings)</li>
+  <li>オーバーレイ設定 (Overlay Settings)</li>
+  <li>クレジット (Credits)</li>
+  <li>引用文献 (Citations)</li>
+</ul>
+
+<section id="about-jp">
+  <h2>概要 (About)</h2>
+  <p><i>AngioTool 2.0</i>
+    は、目の写真スキャン画像を分析するソフトウェアプログラムです。一連の分析機能により、各スキャン内の血管の様々な特性を定量化します。これらの特性は、保存可能なオーバーレイ画像としてレンダリングされるほか、Excelスプレッドシートにエクスポート可能な統計データとしても出力されます。
+  </p>
+  <p>AngioToolは、2011年に米国国立癌研究所（Center for Cancer Research）によって最初に公開されました。オリジナルのソフトウェア <i>AngioTool 0.6</i>
+    は一度に1枚の画像しか処理できず、大量の画像を処理するには不便でした。</p>
+  <p>Jack Bendtsen と Layal El Wazan によって作成されたこのバージョン <i>AngioTool 2.0</i>
+    は、ゼロから作り直されています。バッチ処理機能が組み込まれており、ユーザーは1枚ずつではなく、複数のフォルダに含まれる複数の画像を一度に選択して処理できます。オリジナルのソフトウェアは白黒画像にのみ最適化されていましたが、<i>AngioTool
+      2.0</i> には <i>'Transform Colors'（色変換）</i>
+    機能があり、カラー画像をより効果的に分析できます。また、処理速度の向上とメモリ使用量の削減のために、2種類のスケルトナイザー（細線化アルゴリズム）から選択できるようになっています。</p>
+  <p>さらに、<i>'Max Hole Level'（最大穴レベル）</i>、<i>'Min Boxness'（最小ボックス度）</i>、<i>'Min Length &#xF7; Area'（最小
+      長さ&#xF7;面積）</i>、<i>'Fast Skeletonizer'（高速細線化）</i>、<i>'Max Skeleton Steps'（最大細線化ステップ数）</i>、<i>'Edge
+      Exclusion'（縁の除外）</i> などの分析設定が追加されました。これらの機能により、画像の分析方法をより詳細に制御でき、処理時間を短縮しながら高品質な結果を得ることができます。</p>
+</section>
+
+<section id="features-jp">
+  <h2>機能 (Features)</h2>
+  <h3>View (画像分析)</h3>
+  <p>新しいウィンドウで単一の画像を分析します。設定を変更すると、プレビューがリアルタイムで更新されます。</p>
+  <p>使用方法:</p>
+  <ol>
+    <li>メインウィンドウ上部の <i>'View'</i> ボタンをクリックします。</li>
+    <li>開く画像を選択します。選択すると、分析ウィンドウが表示され、結果の画像が表示されます。</li>
+    <li>必要に応じて、メインウィンドウの設定を変更してプレビューを更新します。</li>
+    <li>必要に応じて、<i>'Zoom'（ズーム）</i> および <i>'Move'（移動）</i> コントロールを使用して、キャンバス上の画像を移動できます。マウスホイールでのズームや、ドラッグでの移動も可能です。</li>
+    <li>処理された画像を保存するには、<i>"Save result image"</i> の下にあるフォルダボタンをクリックします。出力画像は、キャンバスの移動やズームの影響を受けません。</li>
+    <li>統計データをスプレッドシートに保存するには、<i>"Save stats to spreadsheet"</i> の下にあるExcelボタンをクリックします。</li>
+  </ol>
+  <p>デフォルトでは、<i>"Display Stats"（統計表示）</i>
+    チェックボックスがオンになっており、主要な統計情報がキャンバスの左上に表示されます。このチェックボックスの状態に関わらず、出力画像ファイルには統計情報は書き込まれません。</p>
+
+  <h3>Batch (一括処理)</h3>
+  <p>
+    この機能を使用すると、任意の数の画像を含む複数のフォルダを分析できます。
+    これらのフォルダは完全に再帰的に検索されるため、選択されたフォルダ内またはその下の階層にあるすべての画像がバッチに含まれます。
+    すべての画像に同じ設定が適用され、各スキャンの統計情報が指定されたExcelスプレッドシートに保存されます。
+  </p>
+  <p>使用方法:</p>
+  <ol>
+    <li>メインウィンドウ上部の 'Batch' ボタンをクリックします。</li>
+    <li>新しいウィンドウで、<i>"Select input folders"（入力フォルダ選択）</i> ボタンをクリックします。画像を含むフォルダを少なくとも1つ選択してください。</li>
+    <li><i>"Excel spreadsheet"</i> ボタンをクリックします。新しいシートを追加する既存のスプレッドシートファイルを選択するか、新しいファイルを作成します。</li>
+    <li>以下の出力画像モードを選択します:</li>
+    <ul>
+      <li>No output: 結果画像を作成しません。</li>
+      <li>Same folders as inputs: 各結果画像を入力画像と同じ場所に保存します。</li>
+      <li>Save result images to: すべての結果画像を保存する既存のフォルダを選択するか、新しいフォルダを作成して指定します。</li>
+    </ul>
+    <li><i>"Save result images to"</i> を選択した場合は、隣のフォルダボタンをクリックしてフォルダを選択または作成します。ダイアログ内で「新しいフォルダ」を作成することが可能です。</li>
+    <li>必要に応じて、<i>"Result image format"</i> テキストボックスに入力して、結果画像の形式をTIFFから変更できます。以下の形式が入力可能です: TIFF, TIF, PNG, JPG, JPEG,
+      GIF, BMP, PPM</li>
+    <li>
+      必要に応じて、デフォルトのジョブ数を上書きできます。これは同時に実行されるジョブの数を指します。最高の処理能力を得るには、ジョブ数をCPUのコア数に合わせる必要があります。プログラムはこの数を表示します。デフォルトのジョブ数はこの数の3/4に設定されており、他のプログラムが正常に動作できるようにしています。
+    </li>
+    <ul>
+      <li>ジョブ数を上書きするには、<i>"Override job count"</i> の横のボックスをチェックし、テキストボックスに新しい数値を入力します。</li>
+    </ul>
+    <li>'Run' をクリックしてバッチを開始します。実行中に、分析ウィンドウで別の画像を分析したり、別のバッチを開始したりすることが可能です。</li>
+  </ol>
+</section>
+
+<section id="analysis-settings-jp">
+  <h2>分析設定 (Analysis Settings)</h2>
+
+  <p><i>AngioTool 2.0</i> がサポートする画像分析のコントロールと切り替え設定です。</p>
+  <p>これらはメインウィンドウにあり、'View'機能と'Batch'機能の両方に適用されます。'Batch'機能を使用する場合、すべての画像に同じ設定が適用されます。</p>
+
+  <h3>Lacunarity (空隙性)</h3>
+  <p>画像の空（非血管）領域を測定します。機能を有効にするにはチェックボックスをオンにします。以下の2つの結果が生成されます:</p>
+  <ul>
+    <li>Total lacunarity (E): サンプル内で血管や粒子が検出されなかった場合も含めた、すべての空間測定値のセット。</li>
+    <li>Non-zero lacunarity (F): 血管や粒子の一部を含まないサンプルを除外した、非ゼロの空間測定値のセット。</li>
+  </ul>
+  <p>EおよびFセットの両方について、平均および中央値の空隙性、および線形回帰の勾配が報告されます。数値が高いほど、画像内の非血管領域が多いことを示します。</p>
+
+  <h3>Thickness (太さ)</h3>
+  <p>画像が変換された後の、画像全体の平均血管太さを測定します [1]。
+    これは分析の出力結果であり、<i>'Vessel Diameters'（血管直径）</i>（ターゲットとする血管直径を決定する入力設定）とは異なります。
+    機能を有効にするにはチェックボックスをオンにします。</p>
+
+  <h3>Fill Holes (穴埋め)</h3>
+  <p>
+    穴とは、血管や粒子の間の隙間などの空領域のことです。
+    この機能を使用すると、特定のサイズ以下の穴を埋めることができ、血管間の隙間を埋めるのに役立ちます。
+    px（ピクセル）ボックスに適切な整数を入力し、チェックボックスをオンにして有効にします。
+    <i>'Max Hole Level'</i>、<i>'Min Boxness'</i>、<i>'Min Length &#xF7; Area'</i>
+    の設定の方が不要な隙間を埋めるのにより効果的であることが多いため、この設定はあまり必要とされません。
+  </p>
+
+  <h3>Remove Particles (粒子の除去)</h3>
+  <p>
+    粒子と血管は、分析画像内の関心領域であり、粒子はより小さな孤立した領域です。
+    <i>'Remove Particles'</i> チェックボックスをオンにすると、指定されたサイズ以下の粒子を消去できます。
+    より細い血管直径をターゲットにする場合、あらゆる種類の細い/小さな形状が検出される可能性が高くなるため、この機能でそれらを除外するのに役立ちます。
+    px（ピクセル）ボックスに適切な整数を入力し、チェックボックスをオンにして有効にします。
+  </p>
+
+  <h3>Max Hole Level (最大穴レベル)</h3>
+  <p>
+    <i>'Max Hole Level'</i> は、穴（血管内の隙間）が血管または粒子と見なされる前の最大の明るさです。
+    時々、隙間の色が周囲と一致していても（つまり、隙間が実際には血管の一部であっても）、血管の真ん中で隙間が検出されることがあります。この設定は、そのような隙間を埋めるために使用できます。
+  </p>
+  <p>
+    機能を有効にするにはチェックボックスをオンにします。デフォルト値は150%ですが、数値を入力して変更できます。
+    この数値は、既に検出された血管の平均輝度に対するパーセンテージを示します。
+    たとえば、穴の輝度レベルが平均血管の150%を超える場合、その穴は埋められます。
+  </p>
+
+  <h3>Min Boxness (最小ボックス度)</h3>
+  <p>これは、穴が埋められるために必要な最小の <i>"boxness"（ボックス度）</i> 値です。</p>
+  <p>Boxnessの定義: <img src="/images/boxness-formula.png" width="400" height="100"
+      alt="pixelCount * min(holeWidth / holeHeight, holeHeight / holeWidth) / (holeWidth * holeHeight)" /></p>
+  <p>穴が正方形に似ているほど、ボックス度は100%に近づき、0%から遠ざかります。非常に細いオブジェクトは、特に低い <i>ボックス度</i> を持ちます。</p>
+  <p>機能を有効にするにはチェックボックスをオンにします。デフォルト値は9.375%ですが、任意の値を入力して変更できます。
+    この値は、線分とは対照的に、完全な正方形にどれだけ近いかのパーセンテージを示します。
+    たとえば、9%と入力すると、ボックス度が9%未満の穴や隙間がすべて埋められます。
+  </p>
+
+  <h3>Min Length &#xF7; Area (最小 長さ&#xF7;面積)</h3>
+  <p>穴が血管の一部と見なされるために必要な、面積を長さで割った最小値です。
+    この機能は、血管間の穴を除去するのに役立ちます。
+    長さは、穴の中で互いに最も離れている2つのピクセル間の距離として定義されます。
+    面積は、穴の一部であるピクセルの総数として定義されます。
+  </p>
+  <p>
+    デフォルトでチェックボックスはオンになっていますが、必要に応じてオフまたはオンに切り替えることができます。
+    デフォルトの比率は1:16で、これは長さの16倍未満のピクセル面積を持つ穴がすべて埋められることを意味します。
+  </p>
+
+  <h3>Edge Exclusion (縁の除外)</h3>
+  <p>
+    この機能は、分析から画像の外側の縁の一定割合を除外します。
+    これは、アーティファクトや照明の問題により画像の境界で頻繁に発生する非特異的な検出を除去するのに役立ちます。
+  </p>
+  <p>
+    機能を有効にするにはチェックボックスをオンにします。パーセンテージ値（0〜50%）を指定してください。
+    たとえば、10%と入力すると、画像の上下左右の外側10%の領域が無視されます。
+    この領域内のピクセルは背景として扱われます。
+  </p>
+
+  <h3>Skeletonizer (スケルトナイザー / 細線化)</h3>
+  <p>
+    スケルトナイザーは、各血管の中心領域を見つけ、血管を示す線を作成します。
+    各形状を分析し、中心線だけが残るまでその端を削ることによって機能します。
+  </p>
+  <p>
+    この機能は必須ですが、使用するスケルトナイザーの種類を <i>'fast'（高速）</i> と <i>'thorough'（徹底的）</i> から選択できます。
+    <i>'fast'</i> スケルトナイザーは、各ピクセルについて埋められた近隣のピクセル数を数え、その数とルックアップテーブルに従ってそのピクセルを保持または消去することで動作します [2]。
+    <i>'thorough'</i> スケルトナイザーはより複雑で計算量が多いですが、より高品質な結果を生成し、3次元で動作することができます（ただし、執筆時点では <i>AngioTool 2.0</i>
+    はこの機能を使用していません）[3]。
+  </p>
+  <p>
+    <i>'fast'</i> スケルトナイザーは <i>'thorough'</i> スケルトナイザーよりも約3倍高速ですが、生成されるスケルトンの品質は低くなります。
+  </p>
+
+  <h3>Max Skeleton Steps (最大細線化ステップ数)</h3>
+  <p>
+    細線化は分析パイプラインの中で完了するのに最も時間がかかる段階であり、特に血管に似ていない大きな形状がある場合は時間がかかります。
+    したがって、<i>'Max Skeleton Steps'</i> 機能は、画像がスケルトナイザーによって反復処理される回数を制限する方法を提供します。
+    各細線化の反復では、形状の端を一度に1〜2ピクセルずつ細くします。
+  </p>
+  <p>
+    デフォルトでチェックボックスはオンになっていますが、必要に応じてオフまたはオンに切り替えることができます。
+    デフォルト値は25ステップです。つまり、スケルトナイザーは、最も細い線を探し続けることができたとしても、25回の反復後にスケルトンの探索を停止します。この値は、ボックスに新しい整数を入力することで変更できます。
+  </p>
+
+  <h3>Transform Colors (色変換)</h3>
+  <p>
+    この機能は、カラー画像をこのソフトウェアで適切に分析できるように、許容可能なグレースケールプロファイルに変換します。
+    また、血管が周囲よりも暗いグレースケール画像にも役立ちます。このソフトウェアでは、血管が隣接する隙間よりも明るい必要があるためです。
+  </p>
+  <p>
+    チェックボックスをオンにしてこの設定を有効にすると、以下の設定に基づいて画像が調整されます:
+  </p>
+
+  <div style="margin-left: 60px;">
+    <h3>Target Hue and Off Hue (ターゲット色相とオフ色相)</h3>
+    <p>
+      画像の色情報は他の分析段階では使用されないため、置き換えるか取り除く必要があります。
+      この機能は前者を行い、2つのカラーコントロール（<i>'target'</i> 色相と <i>'off'</i> 色相）を使用します。
+      色相は基本的に、彩度と明度を補正した後にカラーホイール上のどこに色が位置するかを示す尺度です。
+      入力ピクセルの色相がターゲット色相に近いほど、その位置にある出力ピクセルのグレースケールが明るくなります。
+    </p>
+    <p>
+      正確な反応は、<i>'target'</i> 色相と <i>'off'</i> 色相の間の距離によっても決定されます。
+      入力ピクセルの色相が、ターゲット色相からオフ色相よりも離れている場合、出力ピクセルは黒になります。
+    </p>
+
+    <h3>Saturation Factor (彩度係数)</h3>
+    <p>
+      この設定は、<i>'Target Hue and Off Hue'</i> と組み合わせて、各出力ピクセルの強度に影響を与えます。
+      各入力ピクセルの彩度が計算され、<i>'Saturation Factor'</i> の程度まで、<i>'Target Hue and Off Hue'</i> によって生成された強度の乗数として使用されます。
+    </p>
+    <p>
+      この程度は、0%から100%の間の任意のパーセンテージ値を入力することで変更できます。
+      0%の値は、彩度が出力にまったく影響しないことを意味し、
+      100%は、彩度が低い入力ピクセルが、色相がターゲット色相に近いように見えても、暗い色に変換されることを意味します。デフォルト値は100%です。
+    </p>
+
+    <h3>Brightness Graph (明度グラフ)</h3>
+    <p>
+      特定の輝度のピクセルに対して、このグラフはその値がどのように新しい明度値にマッピングされるかを決定します。
+      グラフは、テキストボックスに入力されたXY座標によって定義される連続した線分リストから導出されます。
+      X値は入力される輝度値を表し、Y値はX値が変換される明度値を表します。
+      最後の点のX座標はスケーリング係数として解釈されるため、デフォルトのグラフでは100に設定されており、グラフ内の各数値をパーセンテージとして解釈できます。
+    </p>
+    <p>
+      デフォルト値は (0,0), (100, 100) で、出力が入力をミラーリングするグラフを生成します。
+    </p>
+
+    <h3>Hue to Brightness (色相対明度比)</h3>
+    <p>
+      <i>'Target Hue and Off Hue'</i> および <i>'Saturation Factor'</i> からの値と、<i>'Brightness Graph'</i>
+      から取得された値は、この設定で提供される比率に従って結合されます。
+      比率1:1は、色相と明度が均等に重み付けされることを意味します。
+      1:2は、色相が明度の半分の重要性しか持たないことを意味し、
+      3:1は、色相が明度よりも3倍重視されることを意味します。
+    </p>
+    <p>
+      比率の片側をゼロにすることができます。たとえば、0:1は色相値が完全に無視され、明度値のみが使用されることを意味し、
+      1:0は色相値のみが使用され、明度値が無視されることを意味します。
+      デフォルト値は1:1です。
+    </p>
+  </div>
+
+  <h3>Resize Inputs (入力リサイズ)</h3>
+  <p>
+    <i>'Resize Inputs'</i> を使用すると、画像を拡大または縮小できます。
+    この機能は、そのままでは大きすぎて一定時間内に処理できない画像を縮小する場合や、リソースの制約がある場合に役立ちます。
+    また、以前に分析された画像よりも小さい画像を正規化するのにも便利です。画像を拡大することで、他の設定を調整することなく、結果を以前の結果とより一貫させることができます。
+  </p>
+  <p>
+    機能を有効にするにはチェックボックスをオンにします。デフォルト値は100%で、画像は元の解像度のままになります。
+    ただし、パーセンテージを入力して変更できます。
+    100%未満は画像を縮小し、100%を超えると元の画像を拡大します。
+    例: 200%と入力すると、幅と高さが2倍になります。
+  </p>
+
+  <h3>Measurement Scale (測定スケール)</h3>
+  <p>
+    この機能は、提供されたスケーリング係数を使用してピクセル測定値を拡大または縮小し、ミリメートル（mm）単位の元のサイズと同等にします。
+    これは、<i>'Explant Area'（外植片面積）</i>、<i>'Vessels Area'（血管面積）</i>、<i>'Total Vessels Length'（総血管長）</i>、および <i>'Average
+      Vessels Length'（平均血管長）</i> の出力値に影響します。
+  </p>
+  <p>
+    機能を有効にするにはチェックボックスをオンにします。デフォルト値は100%で、画像の1ピクセルが1mmの長さであることを意味します。
+    ただし、これはパーセンテージを入力して変更できます。
+    たとえば、特定の画像で24ピクセルが36mmに相当することがわかっている場合は、150%の値を入力する必要があります。
+  </p>
+
+  <h3>Vessel Diameters (血管直径)</h3>
+  <p>
+    画像内の血管を分析する前に、不要なノイズが除去されるように画像自体を滑らかにする必要があります。
+    これは、画像内の平均的な血管の予想される太さに相当する平滑化レベルを選択することで行われます。
+    分析が必要な異なるサイズの血管がある場合は、それらの血管の直径もここに入力できます。
+  </p>
+  <p>
+    <i>'Vessel Diameters list'</i> の下のボックスには、少なくとも1つの値を入力する必要があります。
+    デフォルト値は12ピクセルで、これは12ピクセルより大きい血管のみが検出され、それより小さいものはぼやけて消えることを意味します。ただし、ターゲットとする血管の太さの値を1つ以上入力して変更できます。
+    複数の値を入力する場合は、スペースまたはコンマで区切る必要があります。
+    たとえば、12, 15, 22 と入力すると、画像が3回分析され、それぞれ異なる平滑化レベルで情報が収集されます。
+    これら3回の分析サイクルの結果は1つの結果として結合され、すべてのピクセルについて各サイクルの最大値が保持されます。つまり、小さな血管が検出された場合はそれらが保持されますが、大きな血管も滑らかであり、後の分析段階で簡単に処理できます。
+  </p>
+
+  <h3>Vessel Intensity (血管強度)</h3>
+  <p>
+    <i>'Vessel Diameters'</i> 機能は、各ピクセルが0〜255の単一の輝度値（0は完全に黒、255は完全に白）で表される単一チャネルの8ビット画像を出力します。
+    この機能は、新しい画像を取得し、ユーザー指定の輝度範囲内のすべてのピクセルを白に置き換え、それらが血管や他の形状の一部になります。
+    この範囲外のピクセルは黒に変換され、血管間の穴や隙間を形成します。
+  </p>
+  <p>
+    最小強度と最大強度を指定する必要があります。<i>"Vessel Intensity range"</i>
+    の下の最初のテキストボックスは最小強度を制御し、2番目のテキストボックスは最大強度を制御します。デフォルト値は最小値が15、最大値が255ですが、ボックスに0〜255の整数を入力して変更できます。
+  </p>
+</section>
+
+<section id="overlay-settings-jp">
+  <h2>オーバーレイ設定 (Overlay Settings)</h2>
+
+  <h3>Outline (輪郭)</h3>
+  <p>
+    有効にすると、血管/粒子と隙間/穴の境界線上に線を描画します。デフォルトは幅1px、黄色です。
+  </p>
+
+  <h3>Skeleton (スケルトン)</h3>
+  <p>
+    有効にすると、各血管の中央、つまり <i>スケルトン（骨格）</i> に沿って線を描画します。デフォルトは幅2px、赤色です。
+  </p>
+
+  <h3>Branches (分岐)</h3>
+  <p>
+    有効にすると、2つの血管が分岐しているように見える位置に円を描画します。デフォルトは幅4px、青色です。
+  </p>
+
+  <h3>Convex Hull (凸包)</h3>
+  <p>
+    有効にすると、画像コンテンツの周囲に一連の直線を描画します。デフォルトは幅1px、水色です。
+  </p>
+
+  <h3>Keep Original Colors (元の色を保持)</h3>
+  <p>
+    色補正が行われる前の元の画像の上にオーバーレイを描画します。
+  </p>
+
+  <h3>Isolate Brightest Channel (最も明るいチャネルを分離)</h3>
+  <p>
+    元の画像の最も明るいチャネルの上にオーバーレイを描画します。
+    これは <i>AngioTool 0.6</i> で利用可能な唯一のオプションであり、主に下位互換性のために維持されています。
+  </p>
+
+  <h3>Convert to Grayscale (グレースケールに変換)</h3>
+  <p>
+    <i>'Transform Colors'</i> が有効になっている場合は、そのステップからの出力の上にオーバーレイを描画します。
+    そうでない場合は、元の画像のデフォルトのグレースケール表現の上にオーバーレイを描画します。
+  </p>
+</section>
+
+<section id="credits-jp">
+  <h2>クレジット (Credits)</h2>
+  <h3><i>AngioTool 2.0</i></h3>
+  <ul>
+    <li>Jack Bendtsen</li>
+    <li>Layal El Wazan</li>
+  </ul>
+  <h3><i>AngioTool 0.6</i></h3>
+  <ul>
+    <li>Enrique Zudaire</li>
+    <li>Laure Gambardella</li>
+    <li>Chris Kurcz</li>
+    <li>Sonja Vermeren</li>
+  </ul>
+</section>
+
+<section id="citations-jp">
+  <h2>引用文献 (Citations)</h2>
+  <ol>
+    <li>Saito, T. and J.-i. Toriwaki, <i>New algorithms for euclidean distance transformation of an n-dimensional
+        digitized picture with applications</i>. Pattern Recognit., 1994. <b>27</b>: p. 1551-1565.</li>
+    <li>Zhang, T.Y. and C.Y. Suen, <i>A fast parallel algorithm for thinning digital patterns</i>. Commun. ACM, 1984.
+      <b>27</b>(3): p. 236-239.
+    </li>
+    <li>Lee, T.-C., R.L. Kashyap, and C.N. Chu, <i>Building Skeleton Models via 3-D Medial Surface/Axis Thinning
+        Algorithms</i>. CVGIP Graph. Model. Image Process., 1994. <b>56</b>: p. 462-478.</li>
+  </ol>
+</section>
+</body>
+
+</html>
