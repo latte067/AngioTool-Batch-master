@@ -14,3 +14,6 @@ launcher32.coff
 launcher64.coff
 angiotool2_jar.h
 ij.txt
+
+*.class
+__pycache__/
